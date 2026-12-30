@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche de Déroulement Pédagogique</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      --header-gradient: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.1);
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border: #cbd5e1;
+      --danger: #ef4444;
+      --shadow-md: 0 10px 30px -5px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 10px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: var(--bg-gradient);
+      color: var(--text-main);
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .header-banner {
+      background: var(--header-gradient);
+      padding: 32px 40px;
+      border-radius: var(--radius-md);
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 32px;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.2);
+    }
+
+    .header-title-group h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      background: linear-gradient(to right, #ffffff, #cbd5e1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-title-group p { font-size: 13px; color: #94a3b8; font-weight: 500; margin-top: 4px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: all 0.25s ease;
+      font-family: inherit;
+      text-decoration: none;
+    }
+
+    .btn-home { background: #3b82f6; color: white; }
+    .btn-home:hover { background: #2563eb; transform: translateY(-2px); }
+    .btn-save { background: #16a34a; color: white; }
+    .btn-save:hover { background: #15803d; transform: translateY(-2px); }
+    .btn-print { background: #ffffff; color: var(--text-main); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+    .btn-print:hover { background: #f8fafc; transform: translateY(-2px); }
+
+    .btn-add {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 2px dashed #c7d2fe;
+      width: 100%;
+      justify-content: center;
+      padding: 14px;
+      margin-top: 24px;
+      border-radius: var(--radius-md);
+    }
+    .btn-add:hover { background: #e0e7ff; border-color: var(--accent); }
+
+    .btn-delete {
+      background: transparent;
+      color: #94a3b8;
+      border: none;
+      padding: 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+    }
+    .btn-delete:hover { color: var(--danger); background-color: #fef2f2; }
+
+    .meta-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 32px; }
+    .col-12 { grid-column: span 12; }
+    .col-3 { grid-column: span 3; }
+
+    .field-card {
+      padding: 16px 20px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      transition: all 0.2s ease;
+      position: relative;
+    }
+
+    .card-obj-seq   { background-color: #f0fdf4; border-color: #bbf7d0; }
+    .card-support   { background-color: #eef2ff; border-color: #c7d2fe; }
+    .card-obj-seance{ background-color: #fffbeb; border-color: #fde68a; }
+    .card-classe    { background-color: #faf5ff; border-color: #e9d5ff; }
+    .card-duree     { background-color: #eff6ff; border-color: #bfdbfe; }
+    .card-periode   { background-color: #f0f9ff; border-color: #bae6fd; }
+    .card-date      { background-color: #fcf4ff; border-color: #f5d0fe; }
+
+    .field-card label {
+      display: block; font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; margin-bottom: 8px;
+    }
+
+    .card-obj-seq label    { color: #166534; }
+    .card-support label    { color: #3730a3; }
+    .card-obj-seance label { color: #92400e; }
+    .card-classe label     { color: #6b21a8; }
+    .card-duree label      { color: #1e40af; }
+    .card-periode label    { color: #075985; }
+    .card-date label       { color: #86198f; }
+
+    input[type="text"], input[type="date"], select, textarea {
+      width: 100%; padding: 6px 0; border: none; background: transparent;
+      font-family: inherit; font-size: 14px; font-weight: 600; color: var(--text-main); outline: none;
+    }
+    select { cursor: pointer; }
+    textarea { resize: vertical; min-height: 40px; line-height: 1.5; }
+
+    .multiselect-container { position: relative; width: 100%; }
+    .select-box {
+      background: #ffffff; border: 1px solid var(--border); padding: 8px 12px;
+      border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .checkboxes-dropdown {
+      display: none; position: absolute; top: 100%; left: 0; right: 0;
+      background-color: #ffffff; border: 1px solid var(--border); border-radius: 8px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1); z-index: 100; padding: 10px; margin-top: 5px;
+    }
+    .checkboxes-dropdown label {
+      display: flex !important; align-items: center; gap: 10px; font-size: 13px !important;
+      font-weight: 500 !important; color: var(--text-main) !important; text-transform: none !important;
+      letter-spacing: normal !important; padding: 6px 4px; cursor: pointer; margin-bottom: 0 !important;
+    }
+    .checkboxes-dropdown label:hover { background-color: #f1f5f9; border-radius: 4px; }
+    .support-autre-input {
+      margin-top: 8px; display: none; background: #ffffff !important;
+      border: 1px solid var(--border) !important; padding: 6px 10px !important; border-radius: 6px !important;
+    }
+
+    .table-container { border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02); }
+    table { width: 100%; border-collapse: collapse; text-align: left; }
+    th { font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; padding: 14px 10px; color: #ffffff; text-align: center; }
+    th.th-duree-prevue { background-color: #3b82f6; }
+    th.th-duree-eff    { background-color: #0284c7; }
+    th.th-phases       { background-color: #8b5cf6; }
+    th.th-prof         { background-color: #0d9488; }
+    th.th-eleves       { background-color: #d97706; }
+    th.th-docs         { background-color: #4f46e5; }
+    th.th-connaissances{ background-color: #059669; }
+
+    td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    td.col-duree-prevue { background-color: #eff6ff; }
+    td.col-duree-eff    { background-color: #f0f9ff; }
+    td.col-phases       { background-color: #f5f3ff; }
+    td.col-prof         { background-color: #f0fdfa; }
+    td.col-eleves       { background-color: #fffbeb; }
+    td.col-docs         { background-color: #eef2ff; }
+    td.col-connaissances{ background-color: #ecfdf5; }
+    td input, td textarea, td select {
+      width: 100%; background: #ffffff; padding: 8px 10px; border: 1px solid var(--border);
+      border-radius: 6px; font-family: inherit; font-size: 13px; font-weight: 500; color: var(--text-main); outline: none;
+    }
+    .prof-other-input { margin-top: 6px; display: none; }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .container { box-shadow: none; padding: 0; max-width: 100%; border: none; }
+      .header-banner { background: none !important; color: black !important; padding: 0 0 15px 0; border-bottom: 2px solid #0f172a; box-shadow: none; margin-bottom: 15px; }
+      .header-title-group h1 { background: none; -webkit-text-fill-color: #0f172a; color: #0f172a; }
+      .btn-home, .btn-print, .btn-save, .btn-add, .col-action, .checkboxes-dropdown { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <header class="header-banner">
+      <div class="header-title-group">
+        <h1>Fiche de Déroulement Pédagogique</h1>
+        <p>Document coloré et structuré pour le suivi des apprentissages</p>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <a href="../index.html" class="btn btn-home">🏠 Menu Principal</a>
+        <button class="btn btn-save" onclick="saveData()">💾 Enregistrer</button>
+        <button class="btn btn-print" onclick="window.print()">✨ Imprimer</button>
+      </div>
+    </header>
+
+    <div class="meta-grid">
+      <div class="field-card card-obj-seq col-12">
+        <label>Objectif de la séquence (Activités de référence SEGPA)</label>
+        <select id="seqObjective">
+          <option value="">-- Sélectionnez une activité de référence --</option>
+          <optgroup label="🏠 HABITAT">
+            <option value="Hab_Paroi">Réaliser une paroi secondaire</option>
+            <option value="Hab_Prefab">Fabriquer et installer un élément préfabriqué</option>
+          </optgroup>
+          <optgroup label="🌱 ERE">
+            <option value="ERE_CultiverViv">Cultiver et entretenir</option>
+          </optgroup>
+        </select>
+      </div>
+
+      <div class="field-card card-support col-12">
+        <label>Support pédagogique</label>
+        <div class="multiselect-container">
+          <div class="select-box" onclick="toggleDropdown()">
+            <span id="select-label">-- Choisir un ou plusieurs supports --</span>
+            <span>▼</span>
+          </div>
+          <div class="checkboxes-dropdown" id="checkboxes-dropdown">
+            <label><input type="checkbox" value="Manuels" onchange="updateSupports()"> Manuels</label>
+            <label><input type="checkbox" value="Fiches de travail" onchange="updateSupports()"> Fiches de travail</label>
+            <label><input type="checkbox" value="TP" onchange="updateSupports()"> TP</label>
+            <label><input type="checkbox" value="Autre" id="chk-autre" onchange="updateSupports()"> Autre...</label>
+          </div>
+        </div>
+        <input type="text" id="support-autre-input" class="support-autre-input" placeholder="Préciser le support...">
+      </div>
+
+      <div class="field-card card-obj-seance col-12">
+        <label>Objectif de la séance</label>
+        <textarea id="seanceObjective" rows="2" placeholder="Définir l'objectif spécifique..."></textarea>
+      </div>
+
+      <div class="field-card card-classe col-3">
+        <label>Classe / Groupe</label>
+        <input type="text" id="prepClasse" placeholder="ex: 3ème B">
+      </div>
+      <div class="field-card card-duree col-3">
+        <label>Durée totale</label>
+        <input type="text" id="prepDuree" placeholder="ex: 1h30">
+      </div>
+      <div class="field-card card-periode col-3">
+        <label>Période</label>
+        <select id="prepPeriode">
+          <option value="">-- Sélectionner --</option>
+          <option value="Trimestre 1">Trimestre 1</option>
+          <option value="Trimestre 2">Trimestre 2</option>
+          <option value="Trimestre 3">Trimestre 3</option>
+        </select>
+      </div>
+      <div class="field-card card-date col-3">
+        <label>Date</label>
+        <input type="date" id="prepDate">
+      </div>
+    </div>
+
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th class="th-duree-prevue" style="width: 120px;">Durée prévue</th>
+            <th class="th-duree-eff" style="width: 90px;">Durée eff.</th>
+            <th class="th-phases" style="width: 120px;">Phases</th>
+            <th class="th-prof" style="width: 220px;">Activités du professeur</th>
+            <th class="th-eleves">Activités des élèves</th>
+            <th class="th-docs">Documents & Moyens</th>
+            <th class="th-connaissances">Connaissances</th>
+            <th class="col-action" style="width: 45px; background: #0f172a;"></th>
+          </tr>
+        </thead>
+        <tbody id="table-body"></tbody>
+      </table>
+    </div>
+
+    <button class="btn btn-add" onclick="ajouterLigne()">➕ Ajouter une phase au déroulement</button>
+  </div>
+
+  <script>
+    const GITHUB_USER = "legros312-cloud";
+    const GITHUB_REPO = "fiche-de-deroulement";
+
+    function genererOptionsDuree() {
+      let options = '<option value="">-- Durée --</option><option value="5 min">5 min</option>';
+      for (let i = 10; i <= 180; i += 10) {
+        let h = Math.floor(i / 60), m = i % 60;
+        let label = h > 0 ? `${h}h${m > 0 ? (m < 10 ? '0' + m : m) : ''}` : `${m} min`;
+        options += `<option value="${label}">${label}</option>`;
+      }
+      return options;
+    }
+    const optionsDureeHtml = genererOptionsDuree();
+
+    let dropdownOpen = false;
+    function toggleDropdown() {
+      const dropdown = document.getElementById('checkboxes-dropdown');
+      dropdownOpen = !dropdownOpen;
+      dropdown.style.display = dropdownOpen ? 'block' : 'none';
+    }
+
+    function updateSupports() {
+      const checkboxes = document.querySelectorAll('#checkboxes-dropdown input[type="checkbox"]');
+      const selected = [];
+      const chkAutre = document.getElementById('chk-autre');
+      const inputAutre = document.getElementById('support-autre-input');
+
+      checkboxes.forEach(cb => {
+        if (cb.checked && cb.value !== 'Autre') selected.push(cb.value);
+      });
+
+      if (chkAutre.checked) {
+        inputAutre.style.display = 'block';
+        if (inputAutre.value.trim() !== '') selected.push(inputAutre.value.trim());
+      } else {
+        inputAutre.style.display = 'none';
+        inputAutre.value = '';
+      }
+      document.getElementById('select-label').textContent = selected.length > 0 ? selected.join(', ') : '-- Choisir un ou plusieurs supports --';
+    }
+
+    function ajouterLigne() {
+      const tbody = document.getElementById('table-body');
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td class="col-duree-prevue"><select class="select-duree">${optionsDureeHtml}</select></td>
+        <td class="col-duree-eff"><input type="text" placeholder="ex: 10m"></td>
+        <td class="col-phases"><input type="text" placeholder="ex: Lancement"></td>
+        <td class="col-prof">
+          <select onchange="gererProfOption(this)">
+            <option value="">-- Activité --</option>
+            <option value="Faire l'appel">Faire l'appel</option>
+            <option value="Explications">Explications</option>
+            <option value="Autre">Autre...</option>
+          </select>
+          <textarea class="prof-other-input" rows="2" placeholder="Préciser..."></textarea>
+        </td>
+        <td class="col-eleves"><textarea rows="2" placeholder="Élèves..."></textarea></td>
+        <td class="col-docs"><textarea rows="2" placeholder="Documents..."></textarea></td>
+        <td class="col-connaissances"><textarea rows="2" placeholder="Notions..."></textarea></td>
+        <td class="col-action" style="text-align: center; background: #f8fafc;">
+          <button class="btn-delete" onclick="supprimerLigne(this)">🗑️</button>
+        </td>
+      `;
+      tbody.appendChild(tr);
+    }
+
+    function gererProfOption(selectElem) {
+      const tr = selectElem.closest('tr');
+      const textarea = selectElem.parentElement.querySelector('.prof-other-input');
+      if (selectElem.value === 'Autre') {
+        textarea.style.display = 'block';
+        textarea.focus();
+      } else {
+        textarea.style.display = 'none';
+        textarea.value = '';
+      }
+    }
+
+    function supprimerLigne(btn) { btn.closest('tr').remove(); }
+
+    window.onload = function() {
+      document.getElementById('prepDate').value = new Date().toISOString().split('T')[0];
+      for (let i = 0; i < 3; i++) ajouterLigne();
+    };
+
+    async function saveData() {
+      let userFileName = prompt("Entrez le nom de votre fiche de préparation (ex: Fiche_Prep_Tracage) :");
+      if (!userFileName) {
+        alert("Enregistrement annulé.");
+        return;
+      }
+
+      // --- SYNCHRONISATION DES CHAMPS DE SAISIE POUR GITHUB ---
+      document.querySelectorAll('input').forEach(input => {
+          if (input.type === 'checkbox' || input.type === 'radio') {
+              if (input.checked) input.setAttribute('checked', 'checked');
+              else input.removeAttribute('checked');
+          } else {
+              input.setAttribute('value', input.value);
+          }
+      });
+      document.querySelectorAll('textarea').forEach(textarea => {
+          textarea.textContent = textarea.value;
+      });
+      document.querySelectorAll('select').forEach(select => {
+          select.querySelectorAll('option').forEach(opt => {
+              if (opt.value === select.value) opt.setAttribute('selected', 'selected');
+              else opt.removeAttribute('selected');
+          });
+      });
+      // --------------------------------------------------------
+
+      const cleanFileName = userFileName.replace(/[^a-zA-Z0-9_-]/g, "_") + ".html";
+      const fullPath = "fiches_prep/" + cleanFileName;
+
+      const mode = confirm(
+        "Voulez-vous enregistrer la fiche directement sur GITHUB ?\n\n" +
+        "• OK : Publier sur GitHub\n" +
+        "• Annuler : Télécharger en local"
+      );
+
+      if (!mode) {
+        const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = cleanFileName;
+        a.click();
+        return;
+      }
+
+      let token = localStorage.getItem('github_pat');
+      if (!token) {
+        token = prompt("Veuillez entrer votre jeton d'accès GitHub (Personal Access Token) :");
+        if (token) localStorage.setItem('github_pat', token.trim());
+        else { alert("Enregistrement annulé : aucun jeton fourni."); return; }
+      }
+
+      const htmlContent = document.documentElement.outerHTML;
+      const contentBase64 = btoa(unescape(encodeURIComponent(htmlContent)));
+      const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${fullPath}`;
+
+      try {
+        let sha = null;
+        const getRes = await fetch(apiUrl, { headers: { 'Authorization': `token ${token}` } });
+        if (getRes.ok) {
+          const fileInfo = await getRes.json();
+          sha = fileInfo.sha;
+        }
+
+        const bodyData = {
+          message: `Ajout de la Fiche de Prep : ${cleanFileName}`,
+          content: contentBase64
+        };
+        if (sha) bodyData.sha = sha;
+
+        const putRes = await fetch(apiUrl, {
+          method: 'PUT',
+          headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify(bodyData)
+        });
+
+        if (putRes.ok) {
+          alert(`✅ Succès ! Fiche enregistrée sur GitHub dans :\n${fullPath}`);
+        } else {
+          const errData = await putRes.json();
+          alert(`❌ Erreur GitHub (${putRes.status}) : ${errData.message}`);
+          if (putRes.status === 401) localStorage.removeItem('github_pat');
+        }
+      } catch (err) {
+        alert("❌ Erreur réseau : " + err.message);
+      }
+    }
+  </script>
+</body>
+</html>

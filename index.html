@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portail Pédagogique - Gestion des Documents</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent: #2563eb;
+            --bg-color: #f8fafc;
+            --border-color: #cbd5e1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            padding: 30px 15px;
+            color: #0f172a;
+        }
+        .main-container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 2px solid var(--border-color);
+        }
+
+        .main-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #ffffff;
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .main-header h1 {
+            margin: 0;
+            font-size: 15px;
+            text-transform: uppercase;
+            letter-spacing: -0.025em;
+            text-align: center;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+            flex: 1;
+            line-height: 1.4;
+            padding: 0 10px;
+        }
+
+        .factory-icon-svg {
+            width: 45px;
+            height: 45px;
+            fill: #ffffff;
+            filter: drop-shadow(0 2px 3px rgba(0,0,0,0.2));
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin: 25px 0 15px 0;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #334155;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .folders-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .folder-card {
+            border: 1px solid;
+            padding: 18px;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+
+        .folder-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px -2px rgba(0, 0, 0, 0.1);
+            filter: brightness(0.97);
+        }
+
+        .folder-icon { font-size: 28px; }
+        .folder-name { font-weight: 600; font-size: 14px; }
+
+        .card-prep { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+        .card-menuiserie { background: #fef3c7; border-color: #f59e0b; color: #b45309; }
+        .card-maconnerie { background: #ffedd5; border-color: #fb923c; color: #c2410c; }
+        .card-plomberie { background: #f0f9ff; border-color: #38bdf8; color: #0369a1; }
+        .card-electricite { background: #fef9c3; border-color: #facc15; color: #a16207; }
+        .card-finition { background: #fdf2f8; border-color: #f472b6; color: #be185d; }
+        .card-ere { background: #ecfdf5; border-color: #34d399; color: #047857; }
+
+        .creation-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .btn-tp { background-color: #0d9488; }
+        .btn-tp:hover { background-color: #0f766e; }
+        .btn-prep { background-color: #d97706; }
+        .btn-prep:hover { background-color: #b45309; }
+
+        /* Section Explorateur de dossier dynamique */
+        .explorer-section {
+            background: #f8fafc;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            margin-top: 30px;
+            display: none;
+        }
+
+        .doc-list { list-style: none; padding: 0; margin: 0; }
+        .doc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 8px;
+        }
+        .doc-title { text-decoration: none; color: #0284c7; font-weight: 600; font-size: 13px; }
+        .doc-title:hover { text-decoration: underline; }
+        
+        .btn-action {
+            font-size: 12px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: all 0.2s ease;
+        }
+        .btn-open { background-color: #0284c7; color: white; }
+        .btn-open:hover { background-color: #0369a1; }
+        .btn-delete-file { background-color: #ef4444; color: white; }
+        .btn-delete-file:hover { background-color: #dc2626; }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="main-header">
+        <svg class="factory-icon-svg" viewBox="0 0 24 24">
+            <path d="M2 22V7L7 10V7L12 10V4H14V6L19 4V9L22 7V22H2M4 20H20V9.5L19 10.2V7.6L14 9.6V6.6L12 7.4V11.8L7 9.8V12.4L4 11.4V20M6 14H8V16H6V14M10 14H12V16H10V14M14 14H16V16H14V14M18 14H20V16H18V14M6 18H8V20H6V18M10 18H12V20H10V18M14 18H16V20H14V18Z"/>
+        </svg>
+        <h1>ATELIERS DE LA SEGPA DU COLLEGE GERARD PHILIPE DE COGOLIN</h1>
+        <svg class="factory-icon-svg" viewBox="0 0 24 24">
+            <path d="M2 22V7L7 10V7L12 10V4H14V6L19 4V9L22 7V22H2M4 20H20V9.5L19 10.2V7.6L14 9.6V6.6L12 7.4V11.8L7 9.8V12.4L4 11.4V20M6 14H8V16H6V14M10 14H12V16H10V14M14 14H16V16H14V14M18 14H20V16H18V14M6 18H8V20H6V18M10 18H12V20H10V18M14 18H16V20H14V14M18 14H20V16H18V14Z"/>
+        </svg>
+    </div>
+
+    <div class="creation-bar">
+        <a href="tp/fabrication_tp.html" class="btn btn-tp">🛠️ Fabriquer un nouveau TP</a>
+        <a href="fiches_prep/creation_prep.html" class="btn btn-prep">📝 Créer une Fiche de Prep</a>
+    </div>
+
+    <!-- Section 1 : Dossier Fiches de Prep -->
+    <div class="section-title">📁 Espace Fiches de Préparation</div>
+    <div class="folders-grid">
+        <div onclick="chargerDossierGitHub('fiches_prep', 'Fiches de Préparation')" class="folder-card card-prep">
+            <span class="folder-icon">📂</span>
+            <span class="folder-name">Fiches de Prep</span>
+            <span style="font-size: 11px; opacity: 0.8;">Cliquer pour lister</span>
+        </div>
+    </div>
+
+    <!-- Section 2 : Dossiers des TP par Matières -->
+    <div class="section-title">📂 Dossiers des Travaux Pratiques (TP) par Matières</div>
+    <div class="folders-grid">
+        <div onclick="chargerDossierGitHub('tp/menuiserie', 'TP - Menuiserie')" class="folder-card card-menuiserie">
+            <span class="folder-icon">🪚</span>
+            <span class="folder-name">Menuiserie</span>
+        </div>
+        <div onclick="chargerDossierGitHub('tp/maconnerie', 'TP - Maçonnerie')" class="folder-card card-maconnerie">
+            <span class="folder-icon">🧱</span>
+            <span class="folder-name">Maçonnerie</span>
+        </div>
+        <div onclick="chargerDossierGitHub('tp/plomberie', 'TP - Plomberie')" class="folder-card card-plomberie">
+            <span class="folder-icon">🚰</span>
+            <span class="folder-name">Plomberie</span>
+        </div>
+        <div onclick="chargerDossierGitHub('tp/electricite', 'TP - Électricité')" class="folder-card card-electricite">
+            <span class="folder-icon">⚡</span>
+            <span class="folder-name">Électricité</span>
+        </div>
+        <div onclick="chargerDossierGitHub('tp/finition', 'TP - Finition')" class="folder-card card-finition">
+            <span class="folder-icon">🖌️</span>
+            <span class="folder-name">Finition</span>
+        </div>
+        <div onclick="chargerDossierGitHub('tp/ere', 'TP - ERE')" class="folder-card card-ere">
+            <span class="folder-icon">🌳</span>
+            <span class="folder-name">ERE</span>
+        </div>
+    </div>
+
+    <!-- Section Explorateur Dynamique avec Upload -->
+    <div id="explorerSection" class="explorer-section">
+        <div class="section-title" id="explorerTitle" style="margin-top: 0;">📂 Contenu du dossier</div>
+        
+        <!-- Bloc d'importation direct -->
+        <div style="background: #ffffff; padding: 15px; border-radius: 8px; margin-bottom: 15px; border: 1px dashed #cbd5e1; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
+            <div>
+                <strong>📥 Ajouter un document dans ce dossier :</strong>
+                <p style="font-size: 12px; color: #64748b; margin: 2px 0 0 0;">Sélectionnez un fichier Word (.docx), PDF ou HTML depuis votre appareil.</p>
+            </div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+                <input type="file" id="fileUploadInput" accept=".html,.pdf,.docx" style="font-size: 13px;">
+                <button onclick="uploaderFichierDirectSite()" class="btn-action btn-open" style="background-color: #16a34a; padding: 8px 14px;">🚀 Envoyer</button>
+            </div>
+        </div>
+
+        <ul class="doc-list" id="docList">
+            <li>Chargement...</li>
+        </ul>
+    </div>
+</div>
+
+<script>
+    const GITHUB_USER = "legros312-cloud";
+    const GITHUB_REPO = "fiche-de-deroulement";
+
+    let currentDossierPath = "";
+    let currentNomDossier = "";
+
+    async function chargerDossierGitHub(dossierPath, nomDossier) {
+        currentDossierPath = dossierPath;
+        currentNomDossier = nomDossier;
+
+        const section = document.getElementById('explorerSection');
+        const title = document.getElementById('explorerTitle');
+        const listContainer = document.getElementById('docList');
+
+        section.style.display = "block";
+        title.innerHTML = `📂 Contenu de : ${nomDossier}`;
+        listContainer.innerHTML = "<li>Chargement des documents depuis GitHub...</li>";
+
+        section.scrollIntoView({ behavior: 'smooth' });
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${dossierPath}`;
+
+        try {
+            const response = await fetch(apiUrl);
+            if (!response.ok) {
+                if (response.status === 404) {
+                    listContainer.innerHTML = "<li><em>Ce dossier est vide ou n'a pas encore été créé sur GitHub. Vous pouvez y envoyer votre premier fichier.</em></li>";
+                    return;
+                }
+                throw new Error("Dossier introuvable sur GitHub.");
+            }
+
+            const files = await response.json();
+            listContainer.innerHTML = "";
+
+            let count = 0;
+            files.forEach(file => {
+                if (file.name.endsWith('.html') || file.name.endsWith('.pdf') || file.name.endsWith('.docx')) {
+                    count++;
+                    const viewUrl = `https://${GITHUB_USER}.github.io/${GITHUB_REPO}/${file.path}`;
+
+                    let icone = "📄";
+                    if (file.name.endsWith('.pdf')) icone = "📕";
+                    if (file.name.endsWith('.docx')) icone = "📘";
+
+                    const li = document.createElement('li');
+                    li.className = "doc-item";
+                    li.id = `file-${file.sha}`;
+                    li.innerHTML = `
+                        <a href="${viewUrl}" target="_blank" class="doc-title">${icone} ${file.name}</a>
+                        <div style="display: flex; gap: 8px;">
+                            <a href="${viewUrl}" target="_blank" class="btn-action btn-open">👁️ Ouvrir</a>
+                            <button onclick="supprimerFichierGitHub('${file.path}', '${file.sha}', '${file.name}')" class="btn-action btn-delete-file">🗑️ Supprimer</button>
+                        </div>
+                    `;
+                    listContainer.appendChild(li);
+                }
+            });
+
+            if (count === 0) {
+                listContainer.innerHTML = "<li><em>Aucun fichier compatible (HTML, PDF, Word) trouvé dans ce dossier.</em></li>";
+            }
+        } catch (error) {
+            listContainer.innerHTML = `<li style="color: #dc2626;">❌ Erreur : ${error.message}</li>`;
+        }
+    }
+
+    async function supprimerFichierGitHub(filePath, sha, fileName) {
+        const confirmation = confirm(`Êtes-vous sûr de vouloir supprimer définitivement le fichier :\n${fileName} ?`);
+        if (!confirmation) return;
+
+        let token = localStorage.getItem('github_pat');
+        if (!token) {
+            token = prompt("Veuillez entrer votre jeton d'accès GitHub (Personal Access Token) :");
+            if (token) {
+                localStorage.setItem('github_pat', token.trim());
+            } else {
+                alert("Suppression annulée : aucun jeton fourni.");
+                return;
+            }
+        }
+
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${filePath}`;
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `token ${token}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    message: `Suppression du fichier : ${fileName}`,
+                    sha: sha
+                })
+            });
+
+            if (response.ok) {
+                alert(`✅ Le fichier "${fileName}" a été supprimé de GitHub.`);
+                chargerDossierGitHub(currentDossierPath, currentNomDossier);
+            } else {
+                const errData = await response.json();
+                alert(`❌ Impossible de supprimer (${response.status}) : ${errData.message}`);
+                if (response.status === 401) localStorage.removeItem('github_pat');
+            }
+        } catch (err) {
+            alert("❌ Erreur de réseau ou de connexion à GitHub : " + err.message);
+        }
+    }
+
+    async function uploaderFichierDirectSite() {
+        const fileInput = document.getElementById('fileUploadInput');
+        if (fileInput.files.length === 0) {
+            alert("❌ Veuillez d'abord sélectionner un fichier à envoyer.");
+            return;
+        }
+
+        if (!currentDossierPath) {
+            alert("❌ Veuillez d'abord cliquer sur un dossier de matière avant d'envoyer un fichier.");
+            return;
+        }
+
+        const file = fileInput.files[0];
+        const filePath = currentDossierPath + "/" + file.name;
+
+        let token = localStorage.getItem('github_pat');
+        if (!token) {
+            token = prompt("Veuillez entrer votre jeton d'accès GitHub (Personal Access Token) :");
+            if (token) {
+                localStorage.setItem('github_pat', token.trim());
+            } else {
+                alert("Envoi annulé : aucun jeton fourni.");
+                return;
+            }
+        }
+
+        const reader = new FileReader();
+        reader.readAsDataURL(file);
+        reader.onload = async function () {
+            const base64Content = reader.result.split(',')[1];
+            const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${filePath}`;
+
+            try {
+                let sha = null;
+                const getRes = await fetch(apiUrl, {
+                    headers: { 'Authorization': `token ${token}` }
+                });
+                if (getRes.ok) {
+                    const fileInfo = await getRes.json();
+                    sha = fileInfo.sha;
+                }
+
+                const bodyData = {
+                    message: `Import direct du fichier : ${file.name} dans ${currentDossierPath}`,
+                    content: base64Content
+                };
+                if (sha) bodyData.sha = sha;
+
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: {
+                        'Authorization': `token ${token}`,
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(bodyData)
+                });
+
+                if (putRes.ok) {
+                    alert(`✅ Succès ! Le fichier "${file.name}" a été ajouté.`);
+                    fileInput.value = ""; 
+                    chargerDossierGitHub(currentDossierPath, currentNomDossier); 
+                } else {
+                    const errData = await putRes.json();
+                    alert(`❌ Erreur d'envoi (${putRes.status}) : ${errData.message}`);
+                    if (putRes.status === 401) localStorage.removeItem('github_pat');
+                }
+            } catch (err) {
+                alert("❌ Erreur réseau : " + err.message);
+            }
+        };
+    }
+</script>
+
+</body>
+</html>

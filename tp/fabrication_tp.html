@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiche TP Atelier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1e3a8a;
+            --accent-red: #dc2626;
+            --border-color: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 30px 15px;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            border: 2px solid #cbd5e1;
+        }
+
+        .actions-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            background: #f8fafc;
+            padding: 15px 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .theme-selector {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #334155;
+        }
+
+        .btn {
+            padding: 9px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            border-radius: 6px;
+            color: white;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+        }
+
+        .btn-home { background-color: #3b82f6; }
+        .btn-home:hover { background-color: #2563eb; }
+        .btn-print { background-color: #0284c7; }
+        .btn-print:hover { background-color: #0369a1; }
+        .btn-save { background-color: #16a34a; }
+        .btn-save:hover { background-color: #15803d; }
+        .btn-add { background-color: #0d9488; }
+        .btn-add:hover { background-color: #0f766e; }
+        .btn-remove { background-color: #ef4444; padding: 4px 10px; font-size: 12px; }
+        .btn-remove:hover { background-color: #dc2626; }
+
+        .header-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid #94a3b8;
+            background: #fff;
+        }
+
+        .header-table td {
+            border-bottom: 1px solid #cbd5e1;
+            border-right: 1px solid #cbd5e1;
+            padding: 10px 14px;
+            font-size: 13px;
+        }
+
+        .tp-title {
+            text-align: center;
+            font-size: 17px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 20px;
+        }
+
+        .trade-icon { font-size: 28px; }
+
+        label {
+            font-weight: 700;
+            font-size: 12px;
+            color: #1e293b;
+            display: block;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+        }
+
+        .section-box {
+            margin-bottom: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #ffffff;
+            border: 1px solid;
+        }
+
+        .box-material { border-color: #f59e0b; background: linear-gradient(to bottom, #fffbeb, #ffffff); }
+        .box-objectives { border-color: #10b981; background: linear-gradient(to bottom, #ecfdf5, #ffffff); }
+        .box-results { border-color: #8b5cf6; background: linear-gradient(to bottom, #f5f3ff, #ffffff); }
+        .box-op { border-color: #0284c7; background: linear-gradient(to bottom, #f0f9ff, #ffffff); }
+
+        .section-title {
+            font-weight: 700;
+            font-size: 14px;
+            margin-bottom: 14px;
+            text-transform: uppercase;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .equip-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+        .equip-item {
+            background: #fef3c7; color: #92400e; padding: 6px 12px;
+            border-radius: 20px; display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; border: 1px solid #fcd34d;
+        }
+        .equip-item .remove-tag { cursor: pointer; color: #b91c1c; font-weight: bold; }
+
+        .results-table, .op-table { width: 100%; border-collapse: collapse; margin-top: 10px; background: #fff; }
+        .results-table th, .results-table td, .op-table th, .op-table td {
+            border: 1px solid #cbd5e1; padding: 8px 10px; font-size: 13px;
+        }
+        .results-table th { background-color: #ede9fe; color: #5b21b6; text-align: center; }
+        .op-table th { background-color: #e0f2fe; color: #0369a1; text-align: center; }
+
+        .red-note-input {
+            color: var(--accent-red); font-weight: 700; text-align: center; width: 80px !important; background-color: #fef2f2 !important;
+        }
+
+        .op-img { position: relative; margin-top: 6px; text-align: center; }
+        .op-img img { max-width: 100%; max-height: 220px; border-radius: 4px; }
+        .op-img button { position: absolute; top: 2px; right: 2px; }
+        .btn-img { background: #64748b; padding: 4px 8px; font-size: 11px; margin-top: 4px; }
+        .op-table td { vertical-align: top; }
+
+        @media print {
+            .op-table tr { break-inside: avoid; }
+            body { background: white !important; padding: 0; }
+            .container { border: none; box-shadow: none; width: 100%; max-width: 100%; padding: 0; }
+            .actions-bar, .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="mainContainer">
+    <div class="actions-bar no-print">
+        <div class="theme-selector">
+            <label for="atelierTheme" style="margin:0; display:inline;">Matière / Métier :</label>
+            <select id="atelierTheme" onchange="updateTradeVisuals(this)" style="width: auto;">
+                <option value="none">-- Choisir --</option>
+                <option value="menuiserie">Menuiserie</option>
+                <option value="maconnerie">Maçonnerie</option>
+                <option value="plomberie">Plomberie</option>
+                <option value="electricite">Électricité</option>
+                <option value="finition">Finition</option>
+                <option value="ere">ERE</option>
+            </select>
+        </div>
+
+        <div style="display: flex; gap: 10px; align-items: center;">
+            <a href="https://legros312-cloud.github.io/mon-site-segpa/index.html" class="btn btn-home">🏠 Menu Principal</a>
+            <button class="btn btn-save" onclick="saveData()">💾 Enregistrer</button>
+            <button class="btn btn-print" onclick="window.print()">🖨️ Imprimer</button>
+        </div>
+    </div>
+
+    <table class="header-table">
+        <tr>
+            <td style="width: 25%;">
+                <label>Numéro TP</label>
+                <input type="text" id="tpNumber" value="1" style="font-weight: bold; width: 80px;">
+            </td>
+            <td class="tp-title">
+                <span id="tradeIconLeft" class="trade-icon">🛠️</span>
+                <span>FICHE DE PREPARATION D'ATELIER</span>
+                <span id="tradeIconRight" class="trade-icon">🛠️</span>
+            </td>
+            <td style="width: 30%;">
+                <label>Durée</label>
+                <select id="tpDuration"></select>
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <label>Nom de l'élève</label> 
+                <input type="text" id="studentName" placeholder="Prénom Nom">
+            </td>
+            <td>
+                <label>Date</label> 
+                <input type="date" id="tpDate">
+            </td>
+        </tr>
+        <tr>
+            <td colspan="3">
+                <label>Titre / Sujet</label>
+                <input type="text" id="tpSubject" value="Sciage">
+            </td>
+        </tr>
+    </table>
+
+    <div class="section-box box-material">
+        <div class="section-title">📦 Matériel nécessaire :</div>
+        <div class="no-print" style="display: flex; gap: 10px; margin-bottom: 10px;">
+            <select id="equipSelect" onchange="checkOtherOption(this)" style="max-width: 250px;">
+                <option value="">-- Choisir --</option>
+                <option value="Équerre">Équerre</option>
+                <option value="Mètre">Mètre</option>
+                <option value="Scie">Scie</option>
+                <option value="Autre">Autre...</option>
+            </select>
+            <input type="text" id="otherEquipInput" placeholder="Préciser..." style="display: none; max-width: 200px;">
+            <button class="btn btn-add" onclick="addEquipment()">Ajouter</button>
+        </div>
+        <div class="equip-list" id="equipList"></div>
+    </div>
+
+    <div class="section-box box-objectives">
+        <div class="section-title">🎯 Objectifs & Consignes</div>
+        <textarea id="tpObjectives" rows="3" placeholder="Objectifs..."></textarea>
+    </div>
+
+    <div class="section-box box-results">
+        <div class="section-title">
+            <span>⭐ Évaluation</span>
+            <button class="btn btn-add no-print" onclick="addResultRow()">+ Ligne</button>
+        </div>
+        <table class="results-table" id="resultsTable">
+            <thead>
+                <tr>
+                    <th style="width: 65%;">Critères</th>
+                    <th style="width: 20%;">Note</th>
+                    <th class="no-print" style="width: 15%;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="resultsBody">
+                <tr>
+                    <td><input type="text" value="Respect des mesures"></td>
+                    <td><input type="text" class="red-note-input" value="/ 5"></td>
+                    <td class="no-print" style="text-align: center;"><button class="btn btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="section-box box-op" id="opModeSection">
+        <div class="section-title">
+            <span>🛠️ Mode Opératoire</span>
+            <button class="btn btn-add no-print" onclick="addOpRow()">+ Phase</button>
+        </div>
+        <table class="op-table" id="opTable">
+            <thead>
+                <tr>
+                    <th style="width: 6%;">N°</th>
+                    <th style="width: 18%;">Phases</th>
+                    <th style="width: 32%;">Opérations</th>
+                    <th style="width: 16%;">Moyens</th>
+                    <th style="width: 20%;">Vérification</th>
+                    <th class="no-print" style="width: 8%;">Action</th>
+                </tr>
+            </thead>
+            <tbody id="opBody"></tbody>
+        </table>
+    </div>
+</div>
+
+<script>
+    let opCounter = 0;
+    const GITHUB_USER = "legros312-cloud";
+    const GITHUB_REPO = "fiche-de-deroulement";
+
+    window.onload = function() {
+        const selectDuration = document.getElementById('tpDuration');
+        opCounter = document.querySelectorAll('#opBody tr').length;
+        if (selectDuration.options.length) return; // fiche déjà enregistrée
+        for (let minutes = 30; minutes <= 480; minutes += 30) {
+            let hours = Math.floor(minutes / 60);
+            let mins = minutes % 60;
+            let label = hours > 0 ? (mins > 0 ? `${hours}h${mins}` : `${hours}h00`) : `${mins} min`;
+            let opt = document.createElement('option');
+            opt.value = label; opt.innerText = label;
+            selectDuration.appendChild(opt);
+        }
+        document.getElementById('tpDate').value = new Date().toISOString().split('T')[0];
+        addOpRow();
+    };
+
+    function updateTradeVisuals(select) {
+        const theme = select.value;
+        const icons = {
+            'menuiserie': { left: '🪚', right: '🪓' },  
+            'maconnerie': { left: '🧱', right: '⏳' },  
+            'plomberie': { left: '🚰', right: '🔧' },   
+            'electricite': { left: '⚡', right: '🔌' }, 
+            'finition': { left: '🖌️', right: '🚚' },   
+            'ere': { left: '🌳', right: '🌱' },        
+            'none': { left: '🛠️', right: '🛠️' }
+        };
+        const current = icons[theme] || icons['none'];
+        document.getElementById('tradeIconLeft').innerText = current.left;
+        document.getElementById('tradeIconRight').innerText = current.right;
+    }
+
+    function checkOtherOption(select) {
+        document.getElementById('otherEquipInput').style.display = (select.value === 'Autre') ? 'inline-block' : 'none';
+    }
+
+    function addEquipment() {
+        const select = document.getElementById('equipSelect');
+        const other = document.getElementById('otherEquipInput');
+        let text = select.value === 'Autre' ? other.value.trim() : select.value;
+        if (text) {
+            const item = document.createElement('div');
+            item.className = 'equip-item';
+            item.innerHTML = `<span>${text}</span><span class="remove-tag" onclick="this.parentElement.remove()">×</span>`;
+            document.getElementById('equipList').appendChild(item);
+            select.value = ""; other.value = ""; other.style.display = 'none';
+        }
+    }
+
+    function addOpRow() {
+        opCounter++;
+        const imgButton = '<button type="button" class="btn btn-img no-print">📷 Image</button>';
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td style="text-align: center; font-weight: bold;">${opCounter}</td>
+            <td><input type="text" placeholder="Phase...">${imgButton}</td>
+            <td><textarea rows="2" placeholder="Opérations..."></textarea>${imgButton}</td>
+            <td><textarea rows="2" placeholder="Moyens..."></textarea>${imgButton}</td>
+            <td><textarea rows="2" placeholder="Vérification..."></textarea>${imgButton}</td>
+            <td class="no-print" style="text-align: center;"><button class="btn btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+        `;
+        document.getElementById('opBody').appendChild(tr);
+    }
+
+    // Ajout et suppression d'images dans le mode opératoire
+    document.addEventListener('click', function(e) {
+        const addBtn = e.target.closest('.btn-img');
+        if (addBtn) {
+            const cell = addBtn.closest('td');
+            const picker = document.createElement('input');
+            picker.type = 'file';
+            picker.accept = 'image/*';
+            picker.onchange = () => insertImage(cell, picker.files[0]);
+            picker.click();
+        }
+        const delBtn = e.target.closest('.btn-img-del');
+        if (delBtn) delBtn.parentElement.remove();
+    });
+
+    // L'image est réduite pour que la fiche reste légère
+    function insertImage(cell, file) {
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function() {
+            const scale = Math.min(1, 700 / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            const box = document.createElement('div');
+            box.className = 'op-img';
+            box.innerHTML = '<img alt="Illustration"><button type="button" class="btn btn-remove btn-img-del no-print">X</button>';
+            box.querySelector('img').src = canvas.toDataURL('image/jpeg', 0.8);
+            cell.appendChild(box);
+            URL.revokeObjectURL(url);
+        };
+        img.onerror = () => alert("❌ Ce fichier n'est pas une image lisible (essayez en JPG ou PNG).");
+        img.src = url;
+    }
+
+    function addResultRow() {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" placeholder="Critère..."></td>
+            <td><input type="text" class="red-note-input" value="/ 5"></td>
+            <td class="no-print" style="text-align: center;"><button class="btn btn-remove" onclick="this.closest('tr').remove()">X</button></td>
+        `;
+        document.getElementById('resultsBody').appendChild(tr);
+    }
+
+    async function saveData() {
+        const themeSelect = document.getElementById('atelierTheme');
+        const theme = themeSelect.value;
+        
+        if (theme === "none") {
+            alert("❌ Veuillez sélectionner un métier/matière avant d'enregistrer pour classer le TP dans le bon dossier.");
+            themeSelect.focus();
+            return;
+        }
+
+        // --- SYNCHRONISATION FORCÉE DE TOUS LES CHAMPS DYNAMIQUES ET STATIQUES ---
+        document.querySelectorAll('input').forEach(input => {
+            if (input.type === 'checkbox' || input.type === 'radio') {
+                if (input.checked) input.setAttribute('checked', 'checked');
+                else input.removeAttribute('checked');
+            } else {
+                input.setAttribute('value', input.value);
+            }
+        });
+        
+        document.querySelectorAll('textarea').forEach(textarea => {
+            textarea.innerHTML = textarea.value; // Force le contenu dans le HTML brut
+        });
+
+        document.querySelectorAll('select').forEach(select => {
+            select.querySelectorAll('option').forEach(opt => {
+                if (opt.value === select.value) opt.setAttribute('selected', 'selected');
+                else opt.removeAttribute('selected');
+            });
+        });
+        // -----------------------------------------------------------------------
+
+        const tpNum = document.getElementById('tpNumber').value.trim() || '1';
+        const subject = document.getElementById('tpSubject').value.trim() || 'sans_titre';
+
+        const cleanNum = tpNum.replace(/[^a-zA-Z0-9]/g, "").toLowerCase();
+        const cleanSubject = subject.toLowerCase()
+            .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+            .replace(/[^a-z0-9_-]/g, "_");
+
+        const fileName = `tp${cleanNum}-${theme}-${cleanSubject}.html`;
+        const folderPath = `tp/${theme}/`;
+        const fullPath = folderPath + fileName;
+
+        const mode = confirm(
+            `Fichier généré : ${fileName}\nDossier de destination : ${folderPath}\n\n` +
+            "• OK : Enregistrer directement sur GITHUB\n" +
+            "• Annuler : Télécharger sur le PC"
+        );
+
+        if (!mode) {
+            const blob = new Blob([document.documentElement.outerHTML], { type: 'text/html' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = fileName;
+            a.click();
+            return;
+        }
+
+        let token = localStorage.getItem('github_pat');
+        if (!token) {
+            token = prompt("Entrez votre jeton d'accès GitHub (Personal Access Token) :");
+            if (token) localStorage.setItem('github_pat', token.trim());
+            else { alert("Enregistrement annulé."); return; }
+        }
+
+        const htmlContent = document.documentElement.outerHTML;
+        const contentBase64 = btoa(unescape(encodeURIComponent(htmlContent)));
+        const apiUrl = `https://api.github.com/repos/${GITHUB_USER}/${GITHUB_REPO}/contents/${fullPath}`;
+
+        try {
+            let sha = null;
+            const getRes = await fetch(apiUrl, { headers: { 'Authorization': `token ${token}` } });
+            if (getRes.ok) {
+                const fileInfo = await getRes.json();
+                sha = fileInfo.sha;
+            }
+
+            const bodyData = {
+                message: `Ajout/Mise à jour du TP ${fileName} dans ${folderPath}`,
+                content: contentBase64
+            };
+            if (sha) bodyData.sha = sha;
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: { 'Authorization': `token ${token}`, 'Content-Type': 'application/json' },
+                body: JSON.stringify(bodyData)
+            });
+
+            if (putRes.ok) {
+                alert(`✅ Succès ! Fichier enregistré sur GitHub dans :\n${fullPath}`);
+            } else {
+                const errData = await putRes.json();
+                alert(`❌ Erreur GitHub (${putRes.status}) : ${errData.message}`);
+                if (putRes.status === 401) localStorage.removeItem('github_pat');
+            }
+        } catch (err) {
+            alert("❌ Erreur réseau : " + err.message);
+        }
+    }
+</script>
+
+</body>
+</html>
