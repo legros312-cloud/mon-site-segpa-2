@@ -207,6 +207,50 @@
       .btn-home, .btn-print, .btn-save, .btn-add, .col-action, .checkboxes-dropdown { display: none !important; }
     }
   </style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16324f;--paper:#eef2f6;--line:#d5dee8}
+body{font-family:Barlow,system-ui,sans-serif!important;background:var(--paper) linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px!important;background-image:linear-gradient(#dfe6ee 1px,transparent 1px),linear-gradient(90deg,#dfe6ee 1px,transparent 1px)!important}
+h1,h2,th,.section-title,.tp-title,.folder-name{font-family:'Barlow Semi Condensed',sans-serif!important}
+.main-container,.container{border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 18px 50px -24px rgba(22,50,79,.35)!important}
+.btn,.btn-action{border-radius:999px!important;font-family:inherit}
+input,select,textarea{font-family:inherit!important}
+:focus-visible{outline:3px solid #f2a900!important;outline-offset:2px}
+.mirror{display:none}
+
+.header-banner{background:var(--ink)!important;border-bottom:6px solid #f2a900;flex-wrap:wrap;gap:16px}
+.header-title-group h1{font-size:30px!important;text-transform:none!important;letter-spacing:0!important}
+.header-title-group p{color:#c5d3e3!important}
+.field-card{border-left-width:6px!important}
+.field-card label{font-size:13px!important;text-transform:none!important;letter-spacing:0!important}
+.table-container{overflow-x:auto!important}table{min-width:1000px}
+th{font-size:14px!important;text-transform:none!important;letter-spacing:0!important}
+@media(max-width:800px){.col-3{grid-column:span 6}.container{padding:16px!important}}
+
+@media print{
+*{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;box-shadow:none!important}
+body{background:#fff!important;padding:0!important;min-height:0!important}
+.main-container,.container{border:0!important;padding:0!important;max-width:100%!important;margin:0!important}
+thead{display:table-header-group} tr{break-inside:avoid}
+.is-mirrored{display:none!important}
+.mirror{display:block;white-space:pre-wrap;overflow-wrap:anywhere;font-size:10.5pt;line-height:1.4;min-height:1.4em;font-weight:500;color:#111}
+.mirror.blank{border-bottom:1px dotted #7b8a9a}
+}
+@media print{
+@page{size:A4 landscape;margin:9mm}
+.header-banner{display:block!important;background:var(--ink)!important;color:#fff!important;padding:10px 16px!important;margin-bottom:8px!important}
+.header-title-group h1{-webkit-text-fill-color:#fff!important;color:#fff!important;font-size:20pt!important}
+.header-title-group p,.header-banner>div:last-child,.select-box span+span,#support-autre-input{display:none!important}
+.meta-grid{gap:6px!important;margin-bottom:8px!important}
+.col-3{grid-column:span 3!important}
+.field-card{padding:5px 10px!important;break-inside:avoid}.field-card label{margin-bottom:2px!important;font-size:10pt!important}
+.select-box{border:0!important;padding:0!important;background:none!important}
+.table-container{overflow:visible!important;border:0!important;border-radius:0!important}
+table{min-width:0!important;table-layout:fixed}
+th{width:auto!important;font-size:10pt!important;padding:6px 3px!important}
+th:nth-child(1),th:nth-child(2){width:8%!important}th:nth-child(3){width:11%!important}th:nth-child(4){width:18%!important}th:nth-child(5){width:23%!important}th:nth-child(6),th:nth-child(7){width:16%!important}
+td{padding:6px!important;border:1px solid #8795a6!important;height:22mm}}
+</style>
 </head>
 <body>
 
@@ -387,6 +431,7 @@
     function supprimerLigne(btn) { btn.closest('tr').remove(); }
 
     window.onload = function() {
+      if (document.querySelector('#table-body tr')) return; // fiche déjà enregistrée
       document.getElementById('prepDate').value = new Date().toISOString().split('T')[0];
       for (let i = 0; i < 3; i++) ajouterLigne();
     };
@@ -479,5 +524,22 @@
       }
     }
   </script>
+<script>
+(function(){
+ function clean(){document.querySelectorAll('.mirror').forEach(m=>m.remove());document.querySelectorAll('.is-mirrored').forEach(e=>e.classList.remove('is-mirrored'));}
+ window.addEventListener('beforeprint',function(){clean();
+  document.querySelectorAll('textarea,select,input[type=text],input[type=date]').forEach(function(e){
+   if(e.closest('.no-print,.actions-bar,.checkboxes-dropdown')||e.style.display==='none'||e.id==='support-autre-input'||(e.classList.contains('prof-other-input')&&getComputedStyle(e).display==='none'))return;
+   var v=e.value;
+   if(e.tagName==='SELECT'){v=e.value&&e.selectedIndex>=0?e.options[e.selectedIndex].text:'';if(e.value==='Autre'){e.classList.add('is-mirrored');return;}}
+   if(e.type==='date'&&v)v=v.split('-').reverse().join('/');
+   var m=document.createElement('div');m.className='mirror'+(v?'':' blank');m.textContent=v;
+   if(e.classList.contains('red-note-input')){m.style.cssText='color:#dc2626;font-weight:700;text-align:center';}
+   e.after(m);e.classList.add('is-mirrored');
+  });
+ });
+ window.addEventListener('afterprint',clean);
+})();
+</script>
 </body>
 </html>
